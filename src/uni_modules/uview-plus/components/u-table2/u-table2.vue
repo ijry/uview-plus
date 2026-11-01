@@ -550,15 +550,19 @@ export default {
             },
             immediate: true
         },
-        columns: {
-            handler() {
-                // this.fixedLeftColumns = this.columns.filter(col => col.fixed === 'left');
-            },
-            deep: true,
-            immediate: false
-        },
         data: {
-            handler() {
+            handler(newValue) {
+                // 内容指纹守卫：表格数据常被父组件重渲染重建，内容未变时跳过展开键重建遍历；
+                // defaultExpandAll 为 false（默认）时 handler 本为 no-op，守卫不改变该行为。
+                // 序列化失败的异构输入（如循环引用）回退为按原逻辑处理
+                let fingerprint = null
+                try {
+                    fingerprint = JSON.stringify(newValue)
+                } catch (e) {}
+                if (fingerprint !== null && fingerprint === this.__dataFingerprint) {
+                    return
+                }
+                this.__dataFingerprint = fingerprint
                 this.initDefaultExpandAll();
             },
             deep: true
