@@ -170,6 +170,17 @@
         watch: {
             settings: {
                 handler(value) {
+                    // 内容指纹守卫：绑定源常为父组件 resolvedSettings computed，任一依赖重算都会
+                    // 产生内容相同的新对象引用，内容未变时跳过草稿重置，避免面板编辑中被同值覆盖。
+                    // 序列化失败的异构输入（如循环引用）回退为按原逻辑处理
+                    let fingerprint = null
+                    try {
+                        fingerprint = JSON.stringify(value)
+                    } catch (e) {}
+                    if (fingerprint !== null && fingerprint === this.__settingsFingerprint) {
+                        return
+                    }
+                    this.__settingsFingerprint = fingerprint
                     this.draftSettings = mergeReaderSettings(value)
                 },
                 deep: true
