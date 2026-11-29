@@ -363,6 +363,20 @@
                     ) {
                         this.pendingChapter = null
                     }
+                    // 内容指纹守卫：章节对象常被父组件重渲染重建（含大 content 字符串），
+                    // 内容未变时跳过 prefetch 记录重置与整章重排版（建段落索引 + 逐字符分页 + 节点测量）。
+                    // 序列化失败的异构输入（如循环引用）回退为按原逻辑处理
+                    let chapterFingerprint = null
+                    try {
+                        chapterFingerprint = JSON.stringify(chapter)
+                    } catch (e) {}
+                    if (
+                        chapterFingerprint !== null &&
+                        chapterFingerprint === this.__chapterFingerprint
+                    ) {
+                        return
+                    }
+                    this.__chapterFingerprint = chapterFingerprint
                     this.prefetchedTargets = {}
                     this.refreshContent()
                 },
@@ -374,21 +388,51 @@
                 this.$emit('mode-change', this.resolvedMode)
             },
             settings: {
-                handler() {
+                handler(newValue) {
+                    // 内容指纹守卫：settings 常经 resolvedSettings computed 回传产生新引用，
+                    // 内容未变时跳过测量 + 全章重排版与持久化排队；内容真变走原逻辑，
+                    // 序列化失败的异构输入回退为按原逻辑处理
+                    let fingerprint = null
+                    try {
+                        fingerprint = JSON.stringify(newValue)
+                    } catch (e) {}
+                    if (fingerprint !== null && fingerprint === this.__settingsFingerprint) {
+                        return
+                    }
+                    this.__settingsFingerprint = fingerprint
                     this.refreshLayout()
                     this.queuePersist()
                 },
                 deep: true
             },
             progress: {
-                handler() {
+                handler(newValue) {
+                    // 内容指纹守卫：progress 受控回传内容未变时，syncProgress 为同值写回，
+                    // 跳过重排版外的状态回写与持久化排队；内容真变走原逻辑
+                    let fingerprint = null
+                    try {
+                        fingerprint = JSON.stringify(newValue)
+                    } catch (e) {}
+                    if (fingerprint !== null && fingerprint === this.__progressFingerprint) {
+                        return
+                    }
+                    this.__progressFingerprint = fingerprint
                     this.syncProgress()
                     this.queuePersist()
                 },
                 deep: true
             },
             bookmarks: {
-                handler() {
+                handler(newValue) {
+                    // 内容指纹守卫：同内容换引用不再触发无谓的存储写排队；内容真变走原逻辑
+                    let fingerprint = null
+                    try {
+                        fingerprint = JSON.stringify(newValue)
+                    } catch (e) {}
+                    if (fingerprint !== null && fingerprint === this.__bookmarksFingerprint) {
+                        return
+                    }
+                    this.__bookmarksFingerprint = fingerprint
                     this.queuePersist()
                 },
                 deep: true
