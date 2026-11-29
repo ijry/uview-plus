@@ -1,3 +1,10 @@
+## 3.8.165
+perf: u-novel-reader 五处深度监听增加内容指纹守卫，跳过整章重排版与冗余持久化
+
+- u-novel-reader 的 currentChapter / settings / progress / bookmarks 四处深度监听在父组件重渲染传入内容相同的新引用时，原逻辑会重置 prefetch 记录并执行整章重排版（建段落索引 + 逐字符分页 + 节点测量）、同值回写与持久化排队：现于回调入口做 JSON 序列化指纹比对，内容未变直接返回，内容真变走原逻辑，序列化失败的异构输入（如循环引用）回退原逻辑。
+- reader-settings 面板的 settings 监听同步加内容指纹守卫，绑定源为父组件 resolvedSettings computed 时任一依赖重算都会产生同内容新引用，现内容未变跳过草稿重置，避免面板编辑中被同值覆盖。
+- 阅读器对外 API、章节内容与排版表现不变，仅消除同内容换引用引发的无谓重排版与存储写排队，对齐 uview-ultra 4.x 同名优化。
+
 ## 3.8.164
 perf: u-cate-tab 两处节点测量重试加上限，修复 getElRect 重试丢失 dataVal
 
