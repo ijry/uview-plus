@@ -110,7 +110,9 @@
 			};
 		},
 		watch: {
-			expanded(n) {
+			expanded(n, oldN) {
+				// 同值守卫：展开态未变时跳过定时器重建
+				if (n === oldN) return
 				clearTimeout(this.timer)
 				this.timer = null
 				// 这里根据expanded的值来进行一定的延时，是为了cell的下划线更好的显示效果
