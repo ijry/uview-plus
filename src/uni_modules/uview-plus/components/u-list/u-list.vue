@@ -80,7 +80,9 @@
 		name: 'u-list',
 		mixins: [mpMixin, mixin, props],
 		watch: {
-			scrollIntoView(n) {
+			scrollIntoView(n, o) {
+				// 同值守卫：滚动定位目标未变时跳过重复定位
+				if (n === o) return
 				this.scrollIntoViewById(n)
 			}
 		},
