@@ -111,7 +111,10 @@ export default {
 	},
 	// #endif
 	watch: {
-		content(content) {
+		content(content, oldContent) {
+			// 同值守卫：富文本 setContent 解析昂贵，内容未变时跳过重复解析
+			if (content === oldContent && this.__contentParsed) return
+			this.__contentParsed = true
 			this.setContent(content)
 		}
 	},
