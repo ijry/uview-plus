@@ -165,7 +165,9 @@
 			}
 		},
 		watch: {
-			async propsChange() {
+			async propsChange(n, o) {
+				// 同值守卫：派生参数未变时跳过 getElRect 节点查询
+				if (n === o) return
 				await this.getElRect()
 				// this.getTooltipStyle();
 			},
