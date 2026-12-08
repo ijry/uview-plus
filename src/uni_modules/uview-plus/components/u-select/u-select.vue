@@ -340,9 +340,10 @@
 			},
 			adjustOptionsWrapPosition() {
 				if (!this.isOpen) return;
-				let wi = getWindowInfo();
-				let windowWidth = wi.windowWidth;
-				let windowHeight = wi.windowHeight;
+				// 窗口信息缓存：窗口尺寸生命周期内基本不变，首次读取后复用，避免每次展开重复查询
+				if (!this.__cachedWindowInfo) this.__cachedWindowInfo = getWindowInfo()
+				let windowWidth = this.__cachedWindowInfo.windowWidth;
+				let windowHeight = this.__cachedWindowInfo.windowHeight;
 				Promise.all([
 					this.$uGetRect('.u-select__label'),
 					this.$uGetRect('.u-select__options__wrap')
