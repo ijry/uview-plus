@@ -112,6 +112,11 @@ export default {
         urls: {
             immediate: true,
             handler(newVal) {
+                // 内容指纹守卫：图片地址数组同内容换引用时跳过 getImageRect 节点查询
+                let fingerprint = null
+                try { fingerprint = JSON.stringify(newVal) } catch (e) {}
+                if (fingerprint !== null && fingerprint === this.__urlsFp) return
+                this.__urlsFp = fingerprint
                 // 当只有一张图片时，获取图片尺寸信息
                 if (newVal.length === 1) {
                     this.getImageRect()
