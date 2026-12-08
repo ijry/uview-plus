@@ -49,6 +49,11 @@
 			rules: {
 				immediate: true,
 				handler(n) {
+					// 内容指纹守卫：规则数组同内容换引用时跳过 setRules 的整轮规则归一化
+					let fingerprint = null
+					try { fingerprint = JSON.stringify(n) } catch (e) {}
+					if (fingerprint !== null && fingerprint === this.__rulesFp) return
+					this.__rulesFp = fingerprint
 					this.setRules(n);
 				},
 			},
