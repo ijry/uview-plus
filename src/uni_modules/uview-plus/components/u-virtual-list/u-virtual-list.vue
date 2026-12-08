@@ -117,6 +117,11 @@ export default {
   watch: {
     listData: {
       handler() {
+        // 内容指纹守卫：列表数据同内容换引用时跳过可见项重算
+        let fingerprint = null
+        try { fingerprint = JSON.stringify(this.listData) } catch (e) {}
+        if (fingerprint !== null && fingerprint === this.__listDataFp) return
+        this.__listDataFp = fingerprint
         this.updateVisibleItems()
       },
       immediate: true
