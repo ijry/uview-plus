@@ -71,7 +71,9 @@
 			}
 		},
 		watch: {
-			align() {
+			align(n, o) {
+				// 同值守卫：对齐方式未变时跳过 change 重排
+				if (n === o) return
 				this.change();
 			},
 			borderColor() {
