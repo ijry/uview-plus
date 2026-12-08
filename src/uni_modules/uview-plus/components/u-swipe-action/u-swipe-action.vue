@@ -39,6 +39,11 @@
 		watch: {
 			// 当父组件需要子组件需要共享的参数发生了变化，手动通知子组件
 			parentData() {
+				// 内容指纹守卫：共享参数同内容换引用时跳过子组件全量 updateParentData
+				let fingerprint = null
+				try { fingerprint = JSON.stringify(this.parentData) } catch (e) {}
+				if (fingerprint !== null && fingerprint === this.__parentFp) return
+				this.__parentFp = fingerprint
 				// 抖音小程序等平台 watch 回调可能早于自身 created 执行，此时 children 尚未初始化
 				if (this.children && this.children.length) {
 					this.children.map(child => {
