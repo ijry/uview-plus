@@ -62,7 +62,10 @@ export default {
   },
   watch: {
     content: {
-      handler(newVal) {
+      handler(newVal, oldVal) {
+        // 同值守卫：Markdown 全文解析昂贵，内容未变时跳过重复解析
+        if (newVal === oldVal && this.__parsedOnce) return
+        this.__parsedOnce = true
         this.parseMarkdown(newVal);
       },
       immediate: true
