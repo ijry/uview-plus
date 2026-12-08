@@ -34,9 +34,18 @@
 		},
 		watch: {
 			children() {
+				// 内容指纹守卫：子组件集合同内容换引用时跳过全量 updateChildData
+				let fingerprint = null
+				try { fingerprint = JSON.stringify(this.children?.length) + '|' + JSON.stringify(this.parentDataCpu) } catch (e) {}
+				if (fingerprint !== null && fingerprint === this.__childFp) return
+				this.__childFp = fingerprint
 				this.updateChildData()
 			},
 			parentDataCpu() {
+				let fingerprint = null
+				try { fingerprint = JSON.stringify(this.children?.length) + '|' + JSON.stringify(this.parentDataCpu) } catch (e) {}
+				if (fingerprint !== null && fingerprint === this.__childFp) return
+				this.__childFp = fingerprint
 				this.updateChildData()
 			}
 		},
