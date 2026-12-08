@@ -94,6 +94,8 @@
 			text: {
 				immediate: true,
 				handler(newValue, oldValue) {
+					// 同值守卫：文案未变（如 immediate 与父组件重渲染重复触发）时跳过动画重建
+					if (newValue === oldValue) return
 					// #ifdef APP-NVUE
 					this.nvueInit = true
 					// #endif
