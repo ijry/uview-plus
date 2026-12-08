@@ -54,7 +54,9 @@
 		inject: ['uList'],
 		watch: {
 			// #ifndef APP-NVUE
-			'uList.innerScrollTop'(n) {
+			'uList.innerScrollTop'(n, o) {
+				// 同值守卫：滚动位置未变时跳过偏移量重算
+				if (n === o) return
 				// 确保parent已正确初始化，避免在mounted之前触发watch导致报错
 				if (!this.parent || !this.parent.updateOffsetFromChild) {
 					return
