@@ -1,3 +1,10 @@
+## 3.8.170
+perf: u-list 滚动定位目标去重
+
+- u-list 的 scrollIntoView 监听增加同值守卫，滚动定位目标未变化时跳过重复定位调用。
+- 减少无效滚动定位带来的开销，保持组件对外 API 与定位行为不变。
+- 对齐 uview-ultra 4.x 的 up-list 滚动定位去重优化。
+
 ## 3.8.169
 perf: u-dropdown 下拉定位复用窗口高度缓存
 
