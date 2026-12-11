@@ -1,3 +1,10 @@
+## 3.8.171
+perf: u-steps 子组件更新增加内容指纹守卫
+
+- u-steps 的 children 与 parentDataCpu 监听增加内容指纹守卫，同内容换引用时跳过全量 updateChildData。
+- 避免父级重复触发 watcher 时反复刷新全部子步骤项，减少渲染开销。
+- 组件对外 API 与展示行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.170
 perf: u-list 滚动定位目标去重
 
