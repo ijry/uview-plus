@@ -110,7 +110,9 @@ export default {
         }
     },
     watch: {
-        width() {
+        width(n, o) {
+            // 同值守卫：画布尺寸未变时跳过 refresh 重建
+            if (n === o) return
             this.refresh();
         },
         height() {
