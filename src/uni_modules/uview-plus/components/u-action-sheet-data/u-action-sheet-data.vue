@@ -74,6 +74,11 @@ export default {
     emits: ['update:modelValue'],
 	watch: {
 		modelValue() {
+			// 内容指纹守卫：选项源 + 当前值同内容换引用时跳过选项遍历同步
+			let fingerprint = null
+			try { fingerprint = JSON.stringify([this.options, this.modelValue]) } catch (e) {}
+			if (fingerprint !== null && fingerprint === this.__syncFp) return
+			this.__syncFp = fingerprint
 			this.options.forEach((ele) => {
 				if (ele[this.valueKey] == this.modelValue) {
 					this.current = ele[this.labelKey]
