@@ -1,3 +1,10 @@
+## 3.8.173
+perf: u-action-sheet-data 选项同步增加内容指纹守卫
+
+- u-action-sheet-data 的 modelValue 监听增加同内容指纹守卫，options 与当前值同内容换引用时跳过选项遍历同步。
+- 避免父组件重渲染或重复赋值时反复遍历选项、重复计算 current，减少渲染开销。
+- 组件对外 API 与展示行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.172
 perf: u-canvas 宽度监听增加同值守卫
 
