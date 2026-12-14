@@ -168,7 +168,9 @@ export default {
     }
   },
   watch: {
-    value() {
+    value(n, o) {
+      // 同值守卫：条码内容未变时跳过重新生成
+      if (n === o) return
       this.generateBarcode()
     },
     format() {
