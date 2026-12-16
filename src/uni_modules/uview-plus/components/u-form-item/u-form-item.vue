@@ -151,6 +151,11 @@
 			rules: {
 				immediate: true,
 				handler(n) {
+					// 内容指纹守卫：校验规则同内容换引用时跳过 setRules 重建
+					let fingerprint = null
+					try { fingerprint = JSON.stringify(n) } catch (e) {}
+					if (fingerprint !== null && fingerprint === this.__rulesFp) return
+					this.__rulesFp = fingerprint
 					this.setRules(n);
 				},
 			},
