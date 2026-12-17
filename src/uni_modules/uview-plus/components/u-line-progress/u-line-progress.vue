@@ -52,7 +52,9 @@
 			}
 		},
 		watch: {
-			percentage(n) {
+			percentage(n, o) {
+				// 同值守卫：进度百分比未变时跳过宽度重算
+				if (n === o) return
 				this.resizeProgressWidth()
 			}
 		},
