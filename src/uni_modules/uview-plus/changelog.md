@@ -1,3 +1,10 @@
+## 3.8.177
+perf: u-line-progress 进度百分比监听增加同值守卫
+
+- u-line-progress 的 percentage 监听增加 n===o 同值守卫，进度百分比未变化时跳过 resizeProgressWidth 宽度重算。
+- 避免父组件重渲染或进度值引用变化带来的重复宽度测量与布局计算开销，仅在百分比真正变化时更新进度条宽度。
+- 组件对外 API 与展示行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.176
 perf: u-form-item 校验规则监听增加内容指纹守卫
 
