@@ -188,6 +188,11 @@
 		watch: {
 			defaultSku: {
 				handler(sku) {
+					// 内容指纹守卫：默认 SKU 同内容换引用时跳过选中 SKU 重建
+					let fingerprint = null
+					try { fingerprint = JSON.stringify(sku) } catch (e) {}
+					if (fingerprint !== null && fingerprint === this.__skuFp) return
+					this.__skuFp = fingerprint
 					this.selectedSku = { ...(sku || {}) }
 				}
 			}
