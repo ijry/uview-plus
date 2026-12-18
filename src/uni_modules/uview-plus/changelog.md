@@ -1,3 +1,10 @@
+## 3.8.178
+perf: u-goods-sku 默认 SKU 监听增加内容指纹守卫
+
+- u-goods-sku 的 defaultSku 监听增加 JSON 内容指纹守卫，默认 SKU 同内容换引用时跳过选中 SKU 重建。
+- 避免父组件重渲染或 SKU 引用变化带来的重复选中态重建开销，仅在 SKU 内容真正变化时更新选中 SKU。
+- 组件对外 API 与展示行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.177
 perf: u-line-progress 进度百分比监听增加同值守卫
 
