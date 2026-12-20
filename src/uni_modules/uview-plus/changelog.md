@@ -1,3 +1,10 @@
+## 3.8.180
+perf: u-virtual-list 列表数据监听增加内容指纹守卫
+
+- u-virtual-list 的 listData 监听增加 JSON 内容指纹守卫，列表数据同内容换引用时跳过 updateVisibleItems 的可见项重算。
+- 避免父组件重渲染或数组引用变化导致的重复区间计算与可见项切片开销，仅在列表数据内容真正变化时重算可见项。
+- 组件对外 API 与滚动行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.179
 perf: u-form 校验规则监听增加内容指纹守卫
 
