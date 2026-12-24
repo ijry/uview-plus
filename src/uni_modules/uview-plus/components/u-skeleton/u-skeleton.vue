@@ -85,7 +85,9 @@
 			}
 		},
 		watch: {
-			loading() {
+			loading(n, o) {
+				// 同值守卫：加载态未变时跳过 getComponentWidth 节点查询
+				if (n === o) return
 				this.getComponentWidth()
 			}
 		},
