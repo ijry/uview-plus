@@ -1,3 +1,10 @@
+## 3.8.184
+perf: u-skeleton 加载态监听增加去重守卫
+
+- u-skeleton 的 loading 监听增加同值守卫，加载态未变化时跳过 getComponentWidth 节点查询。
+- 避免父组件重渲染或重复赋值引发的无意义宽度测量开销，仅在 loading 真正变化时更新骨架屏宽度。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.183
 perf: u-parse 内容监听增加解析去重守卫
 
