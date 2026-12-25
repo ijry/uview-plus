@@ -1,3 +1,10 @@
+## 3.8.185
+perf: u-swipe-action 共享参数监听增加内容指纹守卫
+
+- u-swipe-action 的 parentData 监听增加 JSON 内容指纹守卫，共享参数同内容换引用时跳过子组件全量 updateParentData 通知。
+- 避免父组件重渲染或共享参数引用变化导致的重复子组件同步开销，仅在参数内容真正变化时通知子组件更新。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.184
 perf: u-skeleton 加载态监听增加去重守卫
 
