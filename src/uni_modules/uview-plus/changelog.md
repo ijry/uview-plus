@@ -1,3 +1,10 @@
+## 3.8.186
+perf: u-tabbar-item 模式监听增加同值守卫
+
+- u-tabbar-item 的 mode 监听增加同值守卫，模式未变化时跳过 scheduleMidButtonBorderMeasure 边框测量调度。
+- 减少父组件重渲染或重复赋值引发的无意义布局测量开销，仅在模式真正变化时重新调度中间按钮边框测量。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.185
 perf: u-swipe-action 共享参数监听增加内容指纹守卫
 
