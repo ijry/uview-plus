@@ -245,7 +245,9 @@
 			this.scheduleMidButtonBorderMeasure()
 		},
 		watch: {
-			mode() {
+			mode(n, o) {
+				// 同值守卫：模式未变时跳过边框测量调度
+				if (n === o) return
 				this.scheduleMidButtonBorderMeasure()
 			},
 			text() {
