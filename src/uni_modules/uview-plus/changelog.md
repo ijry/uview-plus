@@ -1,3 +1,10 @@
+## 3.8.188
+perf: u-list-item 滚动位置监听增加同值守卫
+
+- u-list-item 对 uList.innerScrollTop 的监听增加同值守卫，滚动偏移量未变化时跳过子项偏移量重算。
+- 减少长列表滚动过程中重复触发的 updateOffsetFromChild 等布局计算开销，仅在滚动位置真正变化时重新计算。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.187
 perf: u-row-notice 文案监听增加同值守卫
 
