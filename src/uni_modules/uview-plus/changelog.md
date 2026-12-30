@@ -1,3 +1,10 @@
+## 3.8.190
+perf: u-virtual-list 滚动位置监听增加同值守卫
+
+- u-virtual-list 的 scrollTop 监听增加新旧值同值守卫，滚动位置未变化时跳过 updateVisibleItems 可见项重算。
+- 减少父组件重渲染或重复赋值引发的无意义可见项计算开销，仅在滚动位置真正变化时重新计算可视区域条目。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.189
 perf: u-tooltip 派生参数监听增加同值守卫
 
