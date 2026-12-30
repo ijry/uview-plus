@@ -127,7 +127,9 @@ export default {
       immediate: true
     },
     scrollTop: {
-      handler(newVal) {
+      handler(newVal, oldVal) {
+        // 同值守卫：滚动位置未变时跳过可见项重算
+        if (newVal === oldVal) return
         this.updateVisibleItems()
       }
     }
