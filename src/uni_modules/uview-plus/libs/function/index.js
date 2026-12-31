@@ -349,11 +349,11 @@ export function addStyle(customStyle, target = 'object') {
 	// 这里为对象转字符串形式
 	let string = ''
 	if (typeof customStyle === 'object') {
-		customStyle.forEach((val, i) => {
+		for (const i in customStyle) {
 			// 驼峰转为中划线的形式，否则css内联样式，无法识别驼峰样式属性名
 			const key = i.replace(/([A-Z])/g, '-$1').toLowerCase()
-			string += `${key}:${val};`
-		})
+			string += `${key}:${customStyle[i]};`
+		}
 	}
 	// 去除两端空格
 	return trim(string)
