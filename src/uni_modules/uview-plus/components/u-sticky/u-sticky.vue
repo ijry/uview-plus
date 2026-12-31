@@ -94,7 +94,9 @@
 			this.init()
 		},
 		watch: {
-			offsetTop(nval) {
+			offsetTop(nval, oval) {
+				// 同值守卫：吸顶偏移未变时跳过 getStickyTop 节点查询
+				if (nval === oval) return
 				this.getStickyTop()
 			}
 		},
