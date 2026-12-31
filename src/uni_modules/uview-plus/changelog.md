@@ -1,3 +1,10 @@
+## 3.8.191
+perf: u-sticky offsetTop 监听增加同值守卫
+
+- u-sticky 的 offsetTop 监听增加新旧值同值守卫，吸顶偏移未变化时跳过 getStickyTop 节点查询。
+- 减少父组件重渲染或重复赋值引发的无意义位置查询与布局重算，仅在偏移值真正变化时更新吸顶位置。
+- 组件对外 API 与渲染行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.190
 perf: u-virtual-list 滚动位置监听增加同值守卫
 
