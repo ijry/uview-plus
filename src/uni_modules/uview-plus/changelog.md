@@ -1,3 +1,10 @@
+## 3.8.193
+perf: u-collapse-item expanded 监听增加同值守卫
+
+- u-collapse-item 的 expanded 监听增加新旧值同值守卫，展开态未变化时跳过定时器清理与重建。
+- 减少父组件重渲染或重复赋值引发的无意义延时调度，仅在展开态真正变化时更新动画定时器。
+- 组件对外 API 与折叠动画行为不变，对齐 uview-ultra 4.x 的同名优化。
+
 ## 3.8.192
 perf: u-table align 监听增加同值守卫
 
